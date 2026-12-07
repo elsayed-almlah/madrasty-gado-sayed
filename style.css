@@ -171,3 +171,5 @@ body{
 }
 .starempty{font-size:22px;color:#c9b98a}
 .revbtn[onclick^="progress"]::before{display:none}
+
+.card.grow{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;min-height:44vh}

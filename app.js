@@ -65,7 +65,7 @@ function menu(){view='menu';const L=LS(sub.k);const p=progress();
 function startLesson(i){lessonNo=i;items=LS(sub.k)[i].it;idx=0;lesson();}
 function lesson(){view='lesson';const it=items[idx],n=items.length;
  const sm=it.emo.length>10?' sm':'';
- $.innerHTML=hdr(true)+`<div class="prog"><i style="width:${(idx+1)/n*100}%"></i></div>`+tutor(it.t,it.lang)+`<div class="card"><div class="big${(it.lang||it.eb)?' en':''}${it.big.length>4?' md':''}${it.big.length>9?' sm2':''}">${it.big}</div>${it.sub?`<div class="suben">${it.sub}</div>`:''}<div class="emo${sm}">${it.emo.map(em).join('')}</div></div>
+ $.innerHTML=hdr(true)+`<div class="prog"><i style="width:${(idx+1)/n*100}%"></i></div>`+tutor(it.t,it.lang)+`<div class="card grow"><div class="big${(it.lang||it.eb)?' en':''}${it.big.length>4?' md':''}${it.big.length>9?' sm2':''}">${it.big}</div>${it.sub?`<div class="suben">${it.sub}</div>`:''}<div class="emo${sm}">${it.emo.map(em).join('')}</div></div>
  <div class="row"><button class="btn" onclick="nav(1)">التالي</button>${V()?`<button class="btn alt" onclick="say('${it.a}',true)">🔊 تاني</button>`:''}<button class="btn gray" onclick="nav(-1)">السابق</button></div>`;
  say(it.a);swipeNav(A);}
 function nav(d){idx+=d;if(idx<0)idx=0;if(idx>=items.length){startQuiz();return;}lesson();}
