@@ -173,6 +173,3 @@ body{
 .revbtn[onclick^="progress"]::before{display:none}
 
 .card.grow{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;min-height:44vh}
-.tok{display:inline-block;unicode-bidi:isolate;direction:rtl}
-.pn{font-family:"Segoe UI",Tahoma,system-ui,sans-serif;font-weight:700}
-.bwrap{display:inline-block}

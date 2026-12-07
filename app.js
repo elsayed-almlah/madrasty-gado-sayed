@@ -7,7 +7,7 @@ let stars=+(localStorage.getItem('stars')||0);
 let mode=localStorage.getItem('mode')||'voice';
 let player=null;
 const V=()=>mode==='voice';
-const clean=t=>String(t).replace(/\u0640/g,'').replace(/([!؟])/g,'<span class="pn">$1</span>');
+const clean=t=>String(t).replace(/\u0640/g,'');
 function stop(){try{if(player)player.pause();}catch(e){}}
 function say(k,force){if(!V()&&!force)return;try{stop();player=new Audio('audio/'+k+'.ogg');player.play().catch(()=>safePlay('audio/'+k+'.ogg'));}catch(e){}}
 function addStars(n){stars+=n;localStorage.setItem('stars',stars);}
@@ -63,21 +63,11 @@ function menu(){view='menu';const L=LS(sub.k);const p=progress();
   const nx=L[i+1];if(l.u&&!/story$/.test(sub.k)&&(!nx||nx.u!==l.u)&&L.filter(z=>z.u===l.u).length>1)b+=`<button class="lesn uq" onclick="startUnitQuiz('${l.u.replace(/'/g,'')}')"><span class="no">✔</span><span class="lt">اختبار الوحدة: ${l.u}</span></button>`;});
  $.innerHTML=hdr(true)+tutor(sub.n+' - '+LEVELS[sub.level]+': اختار الدرس')+`<div class="lessons">${b}</div>`;stop();}
 function startLesson(i){lessonNo=i;items=LS(sub.k)[i].it;idx=0;lesson();}
-
-function BIG(t){const raw=String(t).trim();const toks=raw.split(/\s+/);
- const isL=toks.length>1&&toks.every(x=>[...x].length<=2);
- const inner=isL?`<span class="tok">${toks[0]}</span>`:toks.map(x=>`<span class="tok">${x}</span>`).join(' ');
- return `<span class="bwrap">${inner}</span>`;
-}
-function fitBig(){const b=document.querySelector('.card .big');if(!b)return;const w=b.querySelector('.bwrap');if(!w)return;
- const card=b.closest('.card');if(!card)return;b.style.whiteSpace='nowrap';
- const max=card.clientWidth*0.85;let fs=parseFloat(getComputedStyle(b).fontSize)||130;b.style.fontSize=fs+'px';let n=0;
- while(w.getBoundingClientRect().width>max&&fs>30&&n<40){fs-=6;b.style.fontSize=fs+'px';n++;}}
 function lesson(){view='lesson';const it=items[idx],n=items.length;
  const sm=it.emo.length>10?' sm':'';
- $.innerHTML=hdr(true)+`<div class="prog"><i style="width:${(idx+1)/n*100}%"></i></div>`+tutor(it.t,it.lang)+`<div class="card grow"><div class="big${(it.lang||it.eb)?' en':''}${it.big.length>4?' md':''}${it.big.length>9?' sm2':''}">${BIG(it.big)}</div>${it.sub?`<div class="suben">${it.sub}</div>`:''}<div class="emo${sm}">${it.emo.map(em).join('')}</div></div>
+ $.innerHTML=hdr(true)+`<div class="prog"><i style="width:${(idx+1)/n*100}%"></i></div>`+tutor(it.t,it.lang)+`<div class="card grow"><div class="big${(it.lang||it.eb)?' en':''}${it.big.length>4?' md':''}${it.big.length>9?' sm2':''}">${it.big}</div>${it.sub?`<div class="suben">${it.sub}</div>`:''}<div class="emo${sm}">${it.emo.map(em).join('')}</div></div>
  <div class="row"><button class="btn" onclick="nav(1)">التالي</button>${V()?`<button class="btn alt" onclick="say('${it.a}',true)">🔊 تاني</button>`:''}<button class="btn gray" onclick="nav(-1)">السابق</button></div>`;
- say(it.a);fitBig();swipeNav(A);}
+ say(it.a);swipeNav(A);}
 function nav(d){idx+=d;if(idx<0)idx=0;if(idx>=items.length){startQuiz();return;}lesson();}
 function startQuiz(){const all=C[sub.k];const prev=LS(sub.k).slice(0,lessonNo).flatMap(l=>l.it);const pool=/story$/.test(sub.k)?items:items.concat(shuffle(prev).slice(0,2));qs=shuffle(pool).slice(0,5);qi=0;score=0;quizQ();}
 function startUnitQuiz(u){const L=LS(sub.k);const idxs=L.map((l,i)=>l.u&&l.u.replace(/'/g,'')===String(u).replace(/'/g,'')?i:-1).filter(i=>i>=0);lessonNo=idxs[0];const pool=shuffle(idxs.flatMap(i=>L[i].it));const all=C[sub.k];items=pool;
