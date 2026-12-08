@@ -1,0 +1,24 @@
+name: deploy4
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy4.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download release asset, unpack, push
+        run: |
+          set -e
+          curl -fL -o site.zip "https://github.com/elsayed-almlah/madrasty-gado-sayed/releases/download/build-1266/2-madrasty-site-1266.zip"
+          unzip -oq site.zip -d .
+          rm -f site.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "deploy: site build with 1266 audio" || echo "nothing to commit"
+          git push
