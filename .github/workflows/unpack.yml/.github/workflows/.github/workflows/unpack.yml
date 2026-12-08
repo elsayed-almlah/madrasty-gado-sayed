@@ -1,0 +1,9 @@
+name: u
+on: {push: {paths: ['madrasty-site-*.zip']}}
+permissions: {contents: write}
+jobs:
+  u:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -oq madrasty-site-*.zip -d . && rm -f madrasty-site-*.zip && git config user.name bot && git config user.email bot@example.com && git add -A && git commit -m deploy && git push
