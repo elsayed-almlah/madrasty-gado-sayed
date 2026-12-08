@@ -1,0 +1,25 @@
+name: deploy site
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '*.zip'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip build over the repo root and push
+        run: |
+          set -e
+          zipfile=$(ls *.zip | head -1)
+          echo "unpacking $zipfile"
+          unzip -oq "$zipfile" -d .
+          rm -f "$zipfile"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "deploy: unpack site build" || echo "nothing to commit"
+          git push
