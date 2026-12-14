@@ -14,7 +14,7 @@ jobs:
       - name: Download release asset, unpack, push
         run: |
           set -e
-          curl -fL -o site.zip "https://github.com/elsayed-almlah/madrasty-gado-sayed/releases/download/build-3011/madrasty-site-3011.zip"
+          curl -fL -o site.zip "https://github.com/elsayed-almlah/madrasty-gado-sayed/releases/download/build-3011/1-madrasty-site-3011.zip"
           unzip -oq site.zip -d .
           rm -f site.zip
           git config user.name "github-actions[bot]"
