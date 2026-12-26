@@ -68,7 +68,7 @@ body{background:linear-gradient(180deg,#bfe9ff 0,#e9f7ff 180px,#fff6e0 420px) fi
 .kgbtn{display:block;width:100%;margin:10px 0;padding:16px;border:0;border-radius:22px;background:linear-gradient(135deg,#34c38f,#2e9d6a);color:#fff;font:700 24px inherit;font-family:inherit;box-shadow:0 4px 0 #1f7a50}.kgbtn span{font-size:28px}.kgbtn small{display:block;font-size:13px;font-weight:400;opacity:.9}
 
 .lesn.uq{background:#e8f7ee;border-color:#2e9d6a}.lesn.uq .no{background:#2e9d6a}
-.lesn .lt{letter-spacing:0!important;word-spacing:4px;overflow-wrap:anywhere;min-width:0}.lesn{max-width:100%}
+.lesn .lt{letter-spacing:0!important;word-spacing:normal;overflow-wrap:anywhere;min-width:0}.lesn{max-width:100%}
 
 bdi.enw{font-weight:800;color:#c2410c}
 /* ===================== PATCH 1: CSS-APPEND (Claude) ===================== */
