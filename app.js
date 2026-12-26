@@ -63,7 +63,7 @@ function lessonLabel(l){const k=sub.k;const one=x=>ADS(k)?x.big.split(' =')[0].r
  return l.it.slice(0,ADS(k)?2:6).map(one).join(' ')+(ADS(k)?' …':'');}
 function menu(){view='menu';const L=LS(sub.k);const p=progress();
  let b='',lastU='';L.forEach((l,i)=>{const st=p[i]||0;
-  if(l.u&&l.u!==lastU){b+=`<div class="unit">${/story$/.test(sub.k)?'القصة':'الوحدة'}: ${l.u}</div>`;lastU=l.u;}
+  if(l.u&&l.u!==lastU){if(lessonLabel(l)!==l.u)b+=`<div class="unit">${/story$/.test(sub.k)?'القصة':'الوحدة'}: ${l.u}</div>`;lastU=l.u;}
   b+=`<button class="lesn" onclick="startLesson(${i})"><span class="no">${i+1}</span><span class="lt">${lessonLabel(l)}</span><span class="stz">${[1,2,3].map(k=>k<=st?'⭐':'<span class="starempty">&#9734;</span>').join('')}</span></button>`;
   const nx=L[i+1];if(l.u&&!/story$/.test(sub.k)&&(!nx||nx.u!==l.u)&&L.filter(z=>z.u===l.u).length>1)b+=`<button class="lesn uq" onclick="startUnitQuiz('${l.u.replace(/'/g,'')}')"><span class="no">✔</span><span class="lt">اختبار الوحدة: ${l.u}</span></button>`;});
  $.innerHTML=hdr(true)+tutor(sub.n+' - '+LEVELS[sub.level]+': اختار الدرس')+`<div class="lessons">${b}</div>`;stop();}
