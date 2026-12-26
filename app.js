@@ -15,12 +15,12 @@ const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1])
 function setMode(m){mode=m;localStorage.setItem('mode',m);if(!V())stop();render();}
 let view='home';
 function render(){({kg:kg,parent:parent,home:home,levels:levels,menu:menu,lesson:lesson,quiz:quizQ,result:result})[view]();}
-function hdr(back){return `<div class="top">${back?'<button class="back" onclick="back()">رجوع</button>':'<span></span>'}<div class="modes"><button class="${V()?'on':''}" onclick="setMode('voice')">🔊 صوت</button><button class="${!V()?'on':''}" onclick="setMode('text')">📖 كتابة</button></div><button class="mute" aria-pressed="${isMuted()}" aria-label="كتم الصوت" onclick="toggleMute()">${isMuted()?'🔕':'🔔'}</button><div class="stars">⭐ ${stars}</div><button class="mute" aria-pressed="${isMuted()?'true':'false'}" aria-label="كتم الصوت" onclick="toggleMute()">${isMuted()?'🔇':'🔊'}</button>${view==='home'?'<button class="par" onclick="parent()">👪</button>':''}</div>`;}
+function hdr(back){return `<div class="top">${back?'<button class="back" onclick="back()">رجوع</button>':'<span></span>'}<div class="modes"><button class="${V()?'on':''}" onclick="setMode('voice')">🔊 صوت</button><button class="${!V()?'on':''}" onclick="setMode('text')">📖 كتابة</button></div><button class="mute" aria-pressed="${isMuted()}" aria-label="كتم الصوت" onclick="toggleMute()">${isMuted()?'🔕':'🔔'}</button><div class="stars">⭐ ${stars}</div>${view==='home'?'<button class="par" onclick="parent()">👪</button>':''}</div>`;}
 function tutor(t,lang){return `<div class="tutor"><div class="face">${AVATAR}</div><div class="say" role="status" aria-live="polite" ${lang==='en'?'dir="ltr" style="text-align:left"':''}>${clean(t)}</div></div>`;}
 const LEVELS=['تأسيس','سنة أولى','سنة تانية','سنة تالتة','سنة رابعة','سنة خامسة'];
 const SUBJ=[
  {n:'عربي',ic:'🔤',c:'#e0457b',s:'الحروف',lv:{0:'kar',1:'ca1',2:'ca2',3:'ca3'}},
- {n:'كلمات',ic:'📝',c:'#c2410c',s:'قراءة كلمات',lv:{0:'kw',1:'w'}},
+ {n:'كلمات',ic:'📝',c:'#c2410c',s:'قراءة كلمات',lv:{0:'kw',1:'w',2:'w2',3:'w3'}},
  {n:'حساب',ic:'🔢',c:'#3b7be0',s:'الأرقام',lv:{0:'kmath',1:'cm1',2:'cm2',3:'cm3'}},
  {n:'جمع',ic:'➕',c:'#7a52d1',s:'جمع بسيط',lv:{0:'kadd',1:'add',2:'add2',3:'add3'}},
  {n:'طرح',ic:'➖',c:'#d6455a',s:'طرح بسيط',lv:{0:'ksub',1:'sub',2:'sub2',3:'sub3'}},
