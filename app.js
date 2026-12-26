@@ -56,10 +56,15 @@ let sub,lessonNo,items,idx,qs,qi,score,locked;
 const SZ=5;
 const progress=()=>JSON.parse(localStorage.getItem('p_'+sub.k)||'{}');
 const LS=k=>{const all=C[k];if(!all)return [];if(C.lessons&&C.lessons[k])return C.lessons[k].map(l=>({u:l.u,n:l.n,it:l.ix.map(i=>all[i])}));const r=[];for(let i=0;i<all.length;i+=SZ)r.push({it:all.slice(i,i+SZ)});return r;};
+function lessonLabel(l){const k=sub.k;const one=x=>ADS(k)?x.big.split(' =')[0].replace(/ /g,''):x.big.split(' ')[0];
+ if(l.n)return l.n;
+ if(l.it.length===1)return one(l.it[0]);
+ if(l.it.every(x=>x.sub))return l.it[0].sub;
+ return l.it.slice(0,ADS(k)?2:6).map(one).join(' ')+(ADS(k)?' …':'');}
 function menu(){view='menu';const L=LS(sub.k);const p=progress();
  let b='',lastU='';L.forEach((l,i)=>{const st=p[i]||0;
   if(l.u&&l.u!==lastU){b+=`<div class="unit">${/story$/.test(sub.k)?'القصة':'الوحدة'}: ${l.u}</div>`;lastU=l.u;}
-  b+=`<button class="lesn" onclick="startLesson(${i})"><span class="no">${i+1}</span><span class="lt">${l.n?l.n:l.it.map(x=>ADS(sub.k)?x.big.split(' =')[0].replace(/ /g,''):x.big.split(' ')[0]).slice(0,ADS(sub.k)?2:6).join(' ')}${ADS(sub.k)?' …':''}</span><span class="stz">${[1,2,3].map(k=>k<=st?'⭐':'<span class="starempty">&#9734;</span>').join('')}</span></button>`;
+  b+=`<button class="lesn" onclick="startLesson(${i})"><span class="no">${i+1}</span><span class="lt">${lessonLabel(l)}</span><span class="stz">${[1,2,3].map(k=>k<=st?'⭐':'<span class="starempty">&#9734;</span>').join('')}</span></button>`;
   const nx=L[i+1];if(l.u&&!/story$/.test(sub.k)&&(!nx||nx.u!==l.u)&&L.filter(z=>z.u===l.u).length>1)b+=`<button class="lesn uq" onclick="startUnitQuiz('${l.u.replace(/'/g,'')}')"><span class="no">✔</span><span class="lt">اختبار الوحدة: ${l.u}</span></button>`;});
  $.innerHTML=hdr(true)+tutor(sub.n+' - '+LEVELS[sub.level]+': اختار الدرس')+`<div class="lessons">${b}</div>`;stop();}
 function startLesson(i){lessonNo=i;items=LS(sub.k)[i].it;idx=0;lesson();}
