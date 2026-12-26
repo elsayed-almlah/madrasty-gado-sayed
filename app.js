@@ -40,11 +40,11 @@ function parent(){view='parent';stop();let rows='';SUBJ.filter(x=>x.n!=='دين'
  $.innerHTML=hdr(true)+`<div class="card pcard"><div class="word">👪 صفحة الأهل</div>${rows}<div class="center small">التقدم بيتحفظ على الموبايل ده بس. مفيش حسابات ولا إنترنت.</div><button class="btn gray" onclick="resetAll()">🗑 مسح كل التقدم</button></div>`;}
 function resetAll(){if(confirm('تمسح كل النجوم والتقدم؟')){Object.keys(localStorage).filter(k=>k.startsWith('p_')||k==='stars').forEach(k=>localStorage.removeItem(k));stars=0;parent();}}
 function back(){stop();if(view==='kg'){home();return;}if(view==='parent'){home();return;}if(view==='lesson'||view==='quiz'||view==='result')menu();else if(view==='menu')(sub.level===0?kg():levels());else home();}
-const CORE=[0,2,5,6],EXTRA=[1,8,3,4];
+const CORE=[0,2,5,6],EXTRA=[1,8,3,4,9],GOV=[10,11,12];
 const subBtn=i=>{const s=SUBJ[i];let pc=0;try{const ks=Object.values(s.lv||{});pc=ks.length?Math.round(ks.reduce((t,k)=>t+pct(k),0)/ks.length):0;}catch(e){}
  return `<button class="sub" style="background:${s.c}" onclick="pick(${i})">${pc?'<span class="pct'+(pc>=100?' full':'')+'">'+pc+'%</span>':''}<span class="ic">${s.ic}</span>${s.n}<small>${s.s}</small></button>`;};
 function home(){view='home';
- $.innerHTML=hdr(false)+goalBar()+BANNER+tutor(first?C.text.welcome:C.text.menu)+'<button class="kgbtn" onclick="kg()"><span>🌱</span> تأسيس<small>كل المواد للأطفال الصغيرين</small></button><button class="revbtn" onclick="startReview()">راجع اللي غلطت فيه</button><button class="revbtn" style="background:linear-gradient(135deg,#4fb3ff,#2b7fd1);box-shadow:0 5px 0 #1c5c99" onclick="progressScreen()">شوف تقدمك 📊</button><div class="sec">الصفوف الدراسية: المواد الأساسية</div><div class="grid">'+CORE.map(subBtn).join('')+'</div><div class="sec">أنشطة إضافية</div><div class="grid extra">'+EXTRA.map(subBtn).join('')+'</div>';
+ $.innerHTML=hdr(false)+goalBar()+BANNER+tutor(first?C.text.welcome:C.text.menu)+'<button class="kgbtn" onclick="kg()"><span>🌱</span> تأسيس<small>كل المواد للأطفال الصغيرين</small></button><button class="revbtn" onclick="startReview()">راجع اللي غلطت فيه</button><button class="revbtn" style="background:linear-gradient(135deg,#4fb3ff,#2b7fd1);box-shadow:0 5px 0 #1c5c99" onclick="progressScreen()">شوف تقدمك 📊</button><div class="sec">الصفوف الدراسية: المواد الأساسية</div><div class="grid">'+CORE.map(subBtn).join('')+'</div><div class="sec">أنشطة إضافية</div><div class="grid extra">'+EXTRA.map(subBtn).join('')+'</div><div class="sec">منهج الوزارة: سنة أولى</div><div class="grid">'+GOV.map(subBtn).join('')+'</div>';
  say(first?'welcome':'menu');first=false;}
 function pick(i){curS=SUBJ[i];levels();}
 const ADS=k=>/^k?(add|sub)\d?$|^m[23]$/.test(k);
