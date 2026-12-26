@@ -14,7 +14,7 @@ jobs:
       - name: Download release asset, unpack, push
         run: |
           set -e
-          curl -fL -o site.zip "https://github.com/elsayed-almlah/madrasty-gado-sayed/releases/download/build-3011f/madrasty-update-3011f.zip"
+          curl -fL -o site.zip "https://github.com/elsayed-almlah/madrasty-gado-sayed/releases/download/build-3011g/madrasty-update-3011g.zip"
           unzip -oq site.zip -d .
           rm -f site.zip
           git config user.name "github-actions[bot]"
@@ -22,6 +22,14 @@ jobs:
           git add -A
           git commit -m "deploy: site build 3011b (fixed 500-268)" || echo "nothing to commit"
           git push
+
+
+
+
+
+
+
+
 
 
 
