@@ -1,3 +1,4 @@
+@font-face{font-family:Cairo;font-style:normal;font-weight:200 1000;font-display:swap;src:url(fonts/cairo-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:"Segoe UI",Tahoma,Arial,"Noto Color Emoji",sans-serif;background:#fff6e0;color:#2b2b4b;user-select:none}
 #app{max-width:520px;margin:0 auto;min-height:100vh;padding:14px;display:flex;flex-direction:column}
