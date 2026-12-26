@@ -27,7 +27,7 @@ const SUBJ=[
  {n:'إنجليزي',ic:'🇬🇧',c:'#a85a00',s:'ABC',lv:{0:'ce0',1:'ce1',2:'ce2',3:'ce3'}},
  {n:'علوم',ic:'🔬',c:'#2e9d6a',s:'جسمي وحواسي',lv:{0:'ksci',1:'sci',2:'sci2',3:'sci3'}},
  {n:'دين',ic:'🕌',c:'#8a5cd6',s:'أساسيات',lv:{0:'krel',1:'rel'}},
- {n:'قصص',ic:'📖',c:'#9a6b00',s:'قصص قصيرة',lv:{0:'kstory',1:'story',2:'story2',3:'story3'}},{n:'مهارات',ic:'🌟',c:'#c2410c',s:'حياة وتفكير',lv:{1:'skills'}},{n:'عربي ١',ic:'📖',c:'#1f6f8b',s:'منهج الوزارة',lv:{1:'c1ar'}},{n:'رياضيات ١',ic:'🔢',c:'#2f5d9e',s:'منهج الوزارة',lv:{1:'c1ma'}},{n:'إنجليزي ١',ic:'🔤',c:'#7b3fa0',s:'منهج الوزارة',lv:{1:'c1en'}}];
+ {n:'قصص',ic:'📖',c:'#9a6b00',s:'قصص قصيرة',lv:{0:'kstory',1:'story',2:'story2',3:'story3'}},{n:'مهارات',ic:'🌟',c:'#c2410c',s:'حياة وتفكير',lv:{1:'skills',2:'sk2',3:'sk3'}},{n:'عربي ١',ic:'📖',c:'#1f6f8b',s:'منهج الوزارة',lv:{1:'c1ar'}},{n:'رياضيات ١',ic:'🔢',c:'#2f5d9e',s:'منهج الوزارة',lv:{1:'c1ma'}},{n:'إنجليزي ١',ic:'🔤',c:'#7b3fa0',s:'منهج الوزارة',lv:{1:'c1en'}}];
 let curS=null;
 const setSub=(i,l)=>{curS=SUBJ[i];const lv=l!=null?l:(curS.lv[1]?1:+Object.keys(curS.lv)[0]);sub=Object.assign({},curS,{k:curS.lv[lv],level:lv});};
 function levels(){view='levels';stop();
